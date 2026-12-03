@@ -4,6 +4,7 @@ import eu.ehri_project.ehri_kg.helpers.SourceHelper
 import eu.ehri_project.ehri_kg.model.EHRIEvent
 import eu.ehri_project.ehri_kg.model.EHRITypes
 import eu.ehri_project.ehri_kg.processors.UpdatesProcessorFactory
+import eu.ehri_project.ehri_kg.sparql.RemoteSparqlStore
 import org.apache.jena.atlas.lib.DateTimeUtils
 import org.apache.jena.query.Dataset
 import org.apache.jena.riot.RDFDataMgr
@@ -14,7 +15,7 @@ import kotlin.test.Test
 class InstitutionsTest : EntityTest() {
 
     override val updatesProcessor =
-        UpdatesProcessorFactory(config, graphQLClient, queryEndpoint, updateEndpoint)
+        UpdatesProcessorFactory(config, graphQLClient, RemoteSparqlStore(queryEndpoint, updateEndpoint))
             .createUpdateProcessor(EHRITypes.INSTITUTION)
     override val getTriplesSparqlPath = "src/test/resources/institutions/getAllInstitutionsTriples.rq"
     override val getAllIdsSparqlPath = "src/test/resources/institutions/getAllInstitutionsIds.rq"
@@ -97,7 +98,7 @@ class InstitutionsTest : EntityTest() {
         doTestUpdate(updatedData)
         // This forces the deletion of UK's data to avoid collisions with countries tests.
         // In particular, these mapping rules generate the rdf:type property again which collides with the test under CountryTest.
-        UpdatesProcessorFactory(config, graphQLClient, queryEndpoint, updateEndpoint)
+        UpdatesProcessorFactory(config, graphQLClient, RemoteSparqlStore(queryEndpoint, updateEndpoint))
             .createUpdateProcessor(EHRITypes.COUNTRY)
                 .delete(EHRIEvent(
                     "dummy",

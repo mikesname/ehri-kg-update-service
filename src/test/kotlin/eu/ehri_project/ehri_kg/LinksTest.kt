@@ -4,6 +4,7 @@ import eu.ehri_project.ehri_kg.helpers.SourceHelper
 import eu.ehri_project.ehri_kg.model.EHRIEvent
 import eu.ehri_project.ehri_kg.model.EHRITypes
 import eu.ehri_project.ehri_kg.processors.UpdatesProcessorFactory
+import eu.ehri_project.ehri_kg.sparql.RemoteSparqlStore
 import org.apache.jena.atlas.lib.DateTimeUtils
 import org.apache.jena.query.Dataset
 import org.apache.jena.riot.RDFDataMgr
@@ -14,7 +15,7 @@ import kotlin.test.Test
 class LinksTest : EntityTest() {
 
     override val updatesProcessor =
-        UpdatesProcessorFactory(config, graphQLClient, queryEndpoint, updateEndpoint)
+        UpdatesProcessorFactory(config, graphQLClient, RemoteSparqlStore(queryEndpoint, updateEndpoint))
             .createUpdateProcessor(EHRITypes.LINK)
     override val getTriplesSparqlPath = "src/test/resources/links/getAllLinksTriples.rq"
     override val getAllIdsSparqlPath = "src/test/resources/links/getAllLinksIds.rq"
