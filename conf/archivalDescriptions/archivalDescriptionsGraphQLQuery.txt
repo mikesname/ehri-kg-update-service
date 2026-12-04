@@ -1,4 +1,4 @@
-{"query": "{documentaryUnits(ids: \"<id>\") {
+{"query": "{documentaryUnits(ids: [\"<id>\"]) {
     items {
       id
       type

@@ -1,4 +1,4 @@
-{"query": "{repositories(ids: \"<id>\") {
+{"query": "{repositories(ids: [\"<id>\"]) {
   items {
     id
     type

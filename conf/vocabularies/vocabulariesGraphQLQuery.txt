@@ -1,4 +1,4 @@
-{"query": "{concepts(ids: \"<id>\") {
+{"query": "{concepts(ids: [\"<id>\"]) {
   items {
     id
     type

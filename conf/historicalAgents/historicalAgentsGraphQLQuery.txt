@@ -1,4 +1,4 @@
-{"query": "{historicalAgents(ids: \"<id>\") {
+{"query": "{historicalAgents(ids: [\"<id>\"]) {
   items {
     id
     identifier

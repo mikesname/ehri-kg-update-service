@@ -1,4 +1,4 @@
-{"query": "{links(ids: \"<id>\") {
+{"query": "{links(ids: [\"<id>\"]) {
   items {
     id
     type
