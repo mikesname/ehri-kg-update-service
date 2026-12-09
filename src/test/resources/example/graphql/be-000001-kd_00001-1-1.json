@@ -14,7 +14,7 @@
               "name": "Example item",
               "identifier": null,
               "accessPoints": [],
-              "dates": [{"startDate": "1942-08-04", "endDate": "1942-08-04", "precision": "day"}],
+              "dates": [{"startDate": "1942-08-04", "endDate": "1942-08-04", "edtf": "1942-08-04", "edtfStart": "1942-08-04", "edtfEnd": "1942-08-04", "precision": "day"}],
               "archivistNote": null,
               "archivalHistory": null,
               "acquisition": null,

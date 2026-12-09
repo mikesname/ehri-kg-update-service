@@ -14,7 +14,7 @@
               "name": "Example copy of KD_00001",
               "identifier": null,
               "accessPoints": [],
-              "dates": [{"startDate": "1942", "endDate": null, "precision": "year"}, {"startDate": "1950", "endDate": "1955", "precision": "year"}],
+              "dates": [{"startDate": "1942-01-01", "endDate": null, "edtf": "1942/", "edtfStart": "1942", "edtfEnd": null, "precision": "year"}, {"startDate": "1950-01-01", "endDate": "1955-12-31", "edtf": "1950/1955", "edtfStart": "1950", "edtfEnd": "1955", "precision": "year"}],
               "archivistNote": null,
               "archivalHistory": null,
               "acquisition": null,

@@ -15,6 +15,9 @@
               {
                 "startDate": "1942-01-01",
                 "endDate": "1944-12-31",
+                "edtf": "1942/1944",
+                "edtfStart": "1942",
+                "edtfEnd": "1944",
                 "precision": "year"
               }
             ],

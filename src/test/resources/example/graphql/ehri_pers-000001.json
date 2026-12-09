@@ -14,7 +14,10 @@
             "dates": [
               {
                 "startDate": "1904-01-01",
-                "endDate": "1966-12-31"
+                "endDate": "1966-12-31",
+                "edtf": "1904-01-01/1966-12-31",
+                "edtfStart": "1904-01-01",
+                "edtfEnd": "1966-12-31"
               }
             ],
             "lastName": null,

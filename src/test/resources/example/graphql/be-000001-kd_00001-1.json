@@ -14,7 +14,7 @@
               "name": "Example sub-collection",
               "identifier": null,
               "accessPoints": [],
-              "dates": [{"startDate": "1942-08-04", "endDate": "1944-07-31", "precision": "day"}],
+              "dates": [{"startDate": "1942-08-04", "endDate": "1944-07-31", "edtf": "1942-08-04/1944-07-31", "edtfStart": "1942-08-04", "edtfEnd": "1944-07-31", "precision": "day"}],
               "archivistNote": null,
               "archivalHistory": null,
               "acquisition": null,

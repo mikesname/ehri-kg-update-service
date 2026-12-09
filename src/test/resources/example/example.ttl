@@ -427,13 +427,11 @@ ehri_pers:000001
         a rico:Date ;
         rico:normalizedDateValue "1904-01-01"^^<http://id.loc.gov/datatypes/edtf> ;
         rico:beginningDate "1904-01-01"^^xsd:date ;
-        rico:endDate "1904-01-01"^^xsd:date ;
         rico:isBirthDateOf ehri_pers:000001 .
 
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/000001/dates/1966-12-31>
         a rico:Date ;
         rico:normalizedDateValue "1966-12-31"^^<http://id.loc.gov/datatypes/edtf> ;
-        rico:beginningDate "1966-12-31"^^xsd:date ;
         rico:endDate "1966-12-31"^^xsd:date ;
         rico:isDeathDateOf ehri_pers:000001 .
 
