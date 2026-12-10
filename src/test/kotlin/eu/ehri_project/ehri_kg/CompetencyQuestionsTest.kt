@@ -33,6 +33,8 @@ import kotlin.test.fail
  * Runs a set of competency questions against a KG built from mock GraphQL responses,
  * comparing their results with what we expect.
  *
+ * Links that aren't mapped from the Portal, such as those to CDEC, are added from extras/.
+ *
  * The KG is written to build/e2e/kg.ttl for inspection.
  */
 class CompetencyQuestionsTest {
@@ -66,6 +68,8 @@ class CompetencyQuestionsTest {
             .map { "${it.receivedEvent.id}: ${it.errors.lineSequence().first()}" }
 
         init {
+            // Links that aren't mapped from the Portal, added alongside the mapped data as the batch conversion does
+            store.dataset.defaultModel.add(RDFDataMgr.loadModel("$examplesDir/extras/linksToCDECPeople.ttl"))
             File("build/e2e").mkdirs()
             File("build/e2e/kg.ttl").outputStream().use { RDFDataMgr.write(it, store.dataset.defaultModel, Lang.TURTLE) }
         }

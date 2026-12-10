@@ -6,9 +6,6 @@
           "id": "ehri_pers-000002",
           "ark": "ark:41045/p0000000000010",
           "identifier": "000002",
-          "seeAlso": [
-            "http://dati.cdec.it/lod/shoah/person/example-1"
-          ],
           "description": {
             "languageCode": "eng",
             "name": "Example person",

@@ -1,0 +1,5 @@
+# Links from EHRI people to CDEC, which aren't mapped from the Portal. In the
+# batch conversion (ehri-kg-mapping), they're matched by name with
+# auxFiles/linksToCDEC/queryToMatchToCDEC.rq and added to the converted data
+# from auxFiles/linksToCDEC/linksToCDECPeople.ttl.
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/000002> <http://www.w3.org/2002/07/owl#sameAs> <http://dati.cdec.it/lod/shoah/person/example-1> .

@@ -10,12 +10,11 @@
 
 @prefix dbr: <http://dbpedia.org/resource/> .
 @prefix ehri: <http://lod.ehri-project-test.eu/ontology#> .
-@prefix ehri_activity_types: <http://lod.ehri-project-test.eu/activityTypes/> .
 @prefix ehri_camps: <http://lod.ehri-project-test.eu/vocabularies/ehri-camps/> .
 @prefix ehri_cb: <http://lod.ehri-project-test.eu/vocabularies/ehri-cb/> .
 @prefix ehri_cities: <http://lod.ehri-project-test.eu/cities/> .
 @prefix ehri_countries: <http://lod.ehri-project-test.eu/countries/> .
-@prefix ehri_fm: <http://lod.ehri-project-test.eu/vocabularies/ehri-fm/> .
+@prefix ehri_fm: <http://lod.ehri-project-test.eu/vocabularies/ehri-families/> .
 @prefix ehri_has_copy_relations: <http://lod.ehri-project-test.eu/hasCopyRelations/> .
 @prefix ehri_institutions: <http://lod.ehri-project-test.eu/institutions/> .
 @prefix ehri_is_copy_of_relations: <http://lod.ehri-project-test.eu/isCopyOfRelations/> .
@@ -287,7 +286,7 @@ ehri_units:nl-000002-example_copy
 
 <http://lod.ehri-project-test.eu/units/be-000001-kd_00001/acquisitions/1>
         a rico:Activity ;
-        rico:hasActivityType ehri_activity_types:acquisition ;
+        rico:hasActivityType ehri:AcquisitionType ;
         rico:generalDescription "Example immediate source of acquisition."@en .
 
 # Dates: one for each of a unit's periods, named after its value, with an
@@ -382,7 +381,7 @@ ehri_cb:000001
 
 <http://lod.ehri-project-test.eu/vocabularies/ehri-cb/000001/functions/1>
         a rico:Activity ;
-        rico:hasActivityType ehri_activity_types:function ;
+        rico:hasActivityType ehri:FunctionType ;
         rico:generalDescription "Example function."@en ;
         rico:isOrWasPerformedBy ehri_cb:000001 .
 
@@ -437,17 +436,19 @@ ehri_pers:000001
 
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/000001/occupations/1>
         a rico:Activity ;
-        rico:hasActivityType ehri_activity_types:occupation ;
+        rico:hasActivityType rico:OccupationType ;
         rico:generalDescription "Example occupation."@en ;
         rico:isOrWasPerformedBy ehri_pers:000001 .
 
-# Person linked to an external dataset (CDEC), used by federated queries
+# Person linked to an external dataset (CDEC), used by federated queries. The
+# link isn't mapped from the Portal: like the batch conversion's
+# auxFiles/linksToCDEC/linksToCDECPeople.ttl, it's added alongside the mapped data.
 ehri_pers:000002
         a ehri:Person ;
         schema:sameAs <https://n2t.net/ark:41045/p0000000000010> ;
         rico:name "Example person" ;
         rico:isOrWasSubjectOf ehri_units:be-000001-kd_00001-1-1 ;
-        rdfs:seeAlso <http://dati.cdec.it/lod/shoah/person/example-1> .
+        owl:sameAs <http://dati.cdec.it/lod/shoah/person/example-1> .
 
 
 ####################
