@@ -71,8 +71,7 @@
         rico:conditionsOfAccess       "Contact Kazerne Dossin Documentation Centre: info@kazernedossin.eu"@en ;
         rico:conditionsOfUse          "State Archives, Brussels - digitised by Kazerne Dossin"@en ;
         rico:date                     "20ste eeuw" ;
-        rico:hasBeginningDate         <dates/1880-01-01> ;
-        rico:hasEndDate               <dates/1945-12-31> ;
+        rico:hasCreationDate          <units/be-002157-kd_00017/dates/1880-01-01_1945-12-31> ;
         rico:hasOrHadHolder           <institutions/be-002157> ;
         rico:hasOrHadSubject          <vocabularies/ehri-terms/505> , <vocabularies/ehri-terms/1226> , <vocabularies/ehri-terms/904> , <vocabularies/ehri-terms/700> , <vocabularies/ehri-terms/204> , <vocabularies/ehri-terms/518> , <vocabularies/ehri-terms/519> ;
         rico:hasRecordSetType         <https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#Fonds> , <https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#Collection> ;
@@ -82,3 +81,10 @@
         rico:resultsOrResultedFrom    <units/be-002157-kd_00017/acquisitions/1> ;
         rico:scopeAndContent          "This collection contains over 19,650 portraits of Roma, Sinti and Jewish men, women and children from Belgium and the north of France, whom have been deported from the SS-Sammellager Mecheln (Dossin barracks) to Auschwitz-Birkenau, Buchenwald, Ravensbrück, Bergen-Belsen and Vittel between August 1942 and July 1944."@en , "In deze verzameling vinden we foto’s van Joden en Roma uit België en Noord-Frankrijk die tussen 1942-1944 gedeporteerd werden vanuit de Kazerne Dossin. Ze werden verzameld naar aanleiding van het project Geef ze een gezicht (2005-2009), ter voorbereiding van het boek Mecheln-Auschwitz. De foto’s zelf zijn afkomstig uit verschillende archieven, zoals de individuele vreemdelingendossiers, de collectie Relieken, privéverzamelingen, … De collectie bevat intussen al meer foto’s dan in het boek gepubliceerd werden."@nl ;
         rico:title                    "Give Them a Face portrait collection. Collection"@en , "“Geef ze een gezicht”-verzameling."@nl .
+
+<units/be-002157-kd_00017/dates/1880-01-01_1945-12-31>
+        a                             rico:Date ;
+        rico:normalizedDateValue      "1880-01-01/1945-12-31"^^<http://id.loc.gov/datatypes/edtf> ;
+        rico:beginningDate            "1880-01-01"^^xsd:date ;
+        rico:endDate                  "1945-12-31"^^xsd:date ;
+        rico:isCreationDateOf         <units/be-002157-kd_00017> .

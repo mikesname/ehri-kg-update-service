@@ -60,8 +60,7 @@
         rdfs:seeAlso               <https://wiener.soutron.net/Portal/Default/en-GB/RecordView/Index/104218> ;
         ehri:biographicalHistory   "In the beginning of 1957 Alfred Wiener and Eva Reichmann undertook a trip to Poland. On invitation of the Comité International d’Auschwitz both participated at a conference held at the Auschwitz memorial site, and visited some related institutions and archives."@en ;
         rico:conditionsOfUse       "<strong style\"text-decoration-color: initial; box-sizing: border-box; color: #ff0000; font-family: Roboto, sans-serif; font-size: 15px; text-align: left\">This material has been digitised. Readers should book a reading room terminal to access it.</strong>"@en ;
-        rico:hasBeginningDate      <dates/1957-01-30> ;
-        rico:hasEndDate            <dates/1957-07-18> ;
+        rico:hasCreationDate       <units/gb-003348-wl3000_9_1-1/dates/1957-01-30_1957-07-18> ;
         rico:hasOrHadHolder        <institutions/gb-003348> ;
         rico:hasOrHadIdentifier    <units/gb-003348-wl3000_9_1-1/alternateIDs/1> ;
         rico:hasOrHadSomeMembersWithLanguage
@@ -73,3 +72,10 @@
         rico:recordResourceExtent  "18 items"@en ;
         rico:scopeAndContent       "Containing internal material from The Wiener Library exclusively, the bundle includes reports on: the conference at the Auschwitz Memorial, a research stay at the Żydowsky Instytut Historyczny (Jewish Historical Institute) in Warsaw, visits at a Jewish cultural association, at the Main Commission for the Investigation of German Crimes in Poland, and at the Polish Institute of International Affairs.&nbsp;"@en ;
         rico:title                 "Correspondence regarding a trip to Poland"@en .
+
+<units/gb-003348-wl3000_9_1-1/dates/1957-01-30_1957-07-18>
+        a                          rico:Date ;
+        rico:normalizedDateValue   "1957-01-30/1957-07-18"^^<http://id.loc.gov/datatypes/edtf> ;
+        rico:beginningDate         "1957-01-30"^^xsd:date ;
+        rico:endDate               "1957-07-18"^^xsd:date ;
+        rico:isCreationDateOf      <units/gb-003348-wl3000_9_1-1> .

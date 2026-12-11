@@ -2,8 +2,16 @@
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/otherNames/פייר_מאס> <https://www.ica.org/standards/RiC/ontology#name> "פייר מאס" .
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/otherNames/פייר_מאס> <https://www.ica.org/standards/RiC/ontology#isOrWasAgentNameOf> <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> .
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/otherNames/פייר_מאס> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://lod.ehri-project-test.eu/ontology#AlternateAgentName> .
-<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> <https://www.ica.org/standards/RiC/ontology#hasDeathDate> <http://lod.ehri-project-test.eu/dates/1942-09-30> .
-<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> <https://www.ica.org/standards/RiC/ontology#hasBirthDate> <http://lod.ehri-project-test.eu/dates/1879-12-13> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> <https://www.ica.org/standards/RiC/ontology#hasDeathDate> <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1942-09-30> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1942-09-30> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.ica.org/standards/RiC/ontology#Date> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1942-09-30> <https://www.ica.org/standards/RiC/ontology#normalizedDateValue> "1942-09-30"^^<http://id.loc.gov/datatypes/edtf> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1942-09-30> <https://www.ica.org/standards/RiC/ontology#endDate> "1942-09-30"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1942-09-30> <https://www.ica.org/standards/RiC/ontology#isDeathDateOf> <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> <https://www.ica.org/standards/RiC/ontology#hasBirthDate> <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1879-12-13> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1879-12-13> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://www.ica.org/standards/RiC/ontology#Date> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1879-12-13> <https://www.ica.org/standards/RiC/ontology#normalizedDateValue> "1879-12-13"^^<http://id.loc.gov/datatypes/edtf> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1879-12-13> <https://www.ica.org/standards/RiC/ontology#beginningDate> "1879-12-13"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/dates/1879-12-13> <https://www.ica.org/standards/RiC/ontology#isBirthDateOf> <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> .
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> <http://lod.ehri-project-test.eu/ontology#sources> "Cataloguing system of the Yad Vashem (Jerusalem/Israel) http://www.yadvashem.org."@en .
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> <https://www.ica.org/standards/RiC/ontology#history> "[Test Update] Senator and member of the Georges Clémenceau governmet"@en .
 <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774> <https://www.ica.org/standards/RiC/ontology#hasOrHadAgentName> <http://lod.ehri-project-test.eu/vocabularies/ehri-pers/001774/otherNames/פייר_מאס> .
