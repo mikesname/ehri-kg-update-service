@@ -8,6 +8,7 @@ import eu.ehri_project.ehri_kg.model.EHRIEvent
 import eu.ehri_project.ehri_kg.model.EHRIEventTypes
 import eu.ehri_project.ehri_kg.model.EHRITypes
 import eu.ehri_project.ehri_kg.processors.UpdatesProcessorFactory
+import eu.ehri_project.ehri_kg.sparql.RemoteSparqlStore
 import io.ktor.client.HttpClient
 import org.junit.jupiter.api.DisplayName
 import kotlin.test.Test
@@ -52,7 +53,7 @@ class GraphQLResponseTest {
         val config = Config("conf/config.properties")
         HttpClient().use { httpClient ->
             val graphQLClient = GraphQLQueryProcessor(config.get("graphQLEndpoint"), httpClient)
-            val processor = UpdatesProcessorFactory(config, graphQLClient, "", "")
+            val processor = UpdatesProcessorFactory(config, graphQLClient, RemoteSparqlStore("", ""))
                 .createUpdateProcessor(EHRITypes.ARCHIVAL_DESCRIPTION)
             assertFailsWith<GraphQLResponseException> {
                 processor.downloadContents(event.copy(id = "no-such\"-unit"))

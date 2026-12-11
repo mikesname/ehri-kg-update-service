@@ -1,13 +1,14 @@
 package eu.ehri_project.ehri_kg.processors
 
-import eu.ehri_project.ehri_kg.graphql.GraphQLQueryProcessor
+import eu.ehri_project.ehri_kg.graphql.GraphQLClient
 import eu.ehri_project.ehri_kg.helpers.Config
 import eu.ehri_project.ehri_kg.helpers.SourceHelper
 import eu.ehri_project.ehri_kg.model.EHRIEvent
 import eu.ehri_project.ehri_kg.model.EHRIEventTypes
 import eu.ehri_project.ehri_kg.model.EHRITypes
 import eu.ehri_project.ehri_kg.shexml.ShExMLMappingLauncherProxy
-import eu.ehri_project.ehri_kg.sparql.SparqlEndpointQueryProcessor
+import eu.ehri_project.ehri_kg.sparql.RemoteSparqlStore
+import eu.ehri_project.ehri_kg.sparql.SparqlStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.runBlocking
 import org.apache.jena.query.Dataset
@@ -18,9 +19,9 @@ import java.io.ByteArrayOutputStream
 import kotlin.text.replace
 
 class UpdatesProcessorFactory(val config: Config,
-                              val graphQLClient: GraphQLQueryProcessor,
-                              val querySparqlEndpoint: String = config.get("querySparqlEndpoint"),
-                              val updateSparqlEndpoint: String = config.get("updateSparqlEndpoint")) {
+                              val graphQLClient: GraphQLClient,
+                              val sparqlStore: SparqlStore = RemoteSparqlStore(
+                                  config.get("querySparqlEndpoint"), config.get("updateSparqlEndpoint"))) {
 
     private val logger = KotlinLogging.logger {}
 
@@ -35,8 +36,7 @@ class UpdatesProcessorFactory(val config: Config,
                     config.get("countriesConstructSparqlQuery"),
                     config,
                     graphQLClient,
-                    querySparqlEndpoint,
-                    updateSparqlEndpoint
+                    sparqlStore
                 )
             EHRITypes.INSTITUTION ->
                 InstitutionsUpdatesProcessor(
@@ -46,8 +46,7 @@ class UpdatesProcessorFactory(val config: Config,
                     config.get("institutionsConstructSparqlQuery"),
                     config,
                     graphQLClient,
-                    querySparqlEndpoint,
-                    updateSparqlEndpoint
+                    sparqlStore
                 )
             EHRITypes.ARCHIVAL_DESCRIPTION ->
                 ArchivalDescriptionsUpdatesProcessor(
@@ -57,8 +56,7 @@ class UpdatesProcessorFactory(val config: Config,
                     config.get("archivalDescriptionsConstructSparqlQuery"),
                     config,
                     graphQLClient,
-                    querySparqlEndpoint,
-                    updateSparqlEndpoint
+                    sparqlStore
                 )
             EHRITypes.VOCABULARY ->
                 VocabulariesUpdatesProcessor(
@@ -68,8 +66,7 @@ class UpdatesProcessorFactory(val config: Config,
                     config.get("vocabulariesConstructSparqlQuery"),
                     config,
                     graphQLClient,
-                    querySparqlEndpoint,
-                    updateSparqlEndpoint
+                    sparqlStore
                 )
             // The corporate bodies mapping rules map families too
             EHRITypes.CORPORATE_BODY, EHRITypes.FAMILY ->
@@ -80,8 +77,7 @@ class UpdatesProcessorFactory(val config: Config,
                     config.get("historicalAgentsConstructSparqlQuery"),
                     config,
                     graphQLClient,
-                    querySparqlEndpoint,
-                    updateSparqlEndpoint
+                    sparqlStore
                 )
             EHRITypes.PERSON ->
                 HistoricalAgentsUpdatesProcessor(
@@ -91,8 +87,7 @@ class UpdatesProcessorFactory(val config: Config,
                     config.get("historicalAgentsConstructSparqlQuery"),
                     config,
                     graphQLClient,
-                    querySparqlEndpoint,
-                    updateSparqlEndpoint
+                    sparqlStore
                 )
             EHRITypes.LINK ->
                 LinksUpdatesProcessor(
@@ -102,20 +97,17 @@ class UpdatesProcessorFactory(val config: Config,
                     config.get("linksConstructSparqlQuery"),
                     config,
                     graphQLClient,
-                    querySparqlEndpoint,
-                    updateSparqlEndpoint
+                    sparqlStore
                 )
         }
     }
 }
 
-abstract class UpdatesProcessor(config: Config, private val graphQLClient: GraphQLQueryProcessor) {
+abstract class UpdatesProcessor(config: Config, private val graphQLClient: GraphQLClient, private val sparqlStore: SparqlStore) {
     abstract val graphQLQuery: String
     abstract val shexmlMappingRules: String
     abstract val deleteSparqlQuery: String
     abstract val constructSparqlQuery: String
-    abstract val querySparqlEndpoint: String
-    abstract val updateSparqlEndpoint: String
 
     val insertSparqlQuery = config.get("insertSparqlQuery")
 
@@ -181,7 +173,7 @@ abstract class UpdatesProcessor(config: Config, private val graphQLClient: Graph
 
     private fun execute(query: String): List<String> {
         logger.debug { "Update query: $query" }
-        SparqlEndpointQueryProcessor(updateSparqlEndpoint).update(query)
+        sparqlStore.update(query)
         return listOf(query)
     }
 
@@ -207,7 +199,7 @@ abstract class UpdatesProcessor(config: Config, private val graphQLClient: Graph
 
     fun getDataStatus(event: EHRIEvent): Model {
         val query = replaceEntityId(event, SourceHelper.readFile(constructSparqlQuery))
-        return SparqlEndpointQueryProcessor(querySparqlEndpoint).construct(query)
+        return sparqlStore.construct(query)
     }
 
     open fun replaceEntityId(event: EHRIEvent, fileContent: String): String {
@@ -221,10 +213,9 @@ class InstitutionsUpdatesProcessor(
     override val deleteSparqlQuery: String,
     override val constructSparqlQuery: String,
     config: Config,
-    graphQLClient: GraphQLQueryProcessor,
-    override val querySparqlEndpoint: String,
-    override val updateSparqlEndpoint: String
-) : UpdatesProcessor(config, graphQLClient)
+    graphQLClient: GraphQLClient,
+    sparqlStore: SparqlStore
+) : UpdatesProcessor(config, graphQLClient, sparqlStore)
 
 class CountriesUpdatesProcessor(
     override val graphQLQuery: String,
@@ -232,10 +223,9 @@ class CountriesUpdatesProcessor(
     override val deleteSparqlQuery: String,
     override val constructSparqlQuery: String,
     config: Config,
-    graphQLClient: GraphQLQueryProcessor,
-    override val querySparqlEndpoint: String,
-    override val updateSparqlEndpoint: String
-) : UpdatesProcessor(config, graphQLClient)
+    graphQLClient: GraphQLClient,
+    sparqlStore: SparqlStore
+) : UpdatesProcessor(config, graphQLClient, sparqlStore)
 
 class ArchivalDescriptionsUpdatesProcessor(
     override val graphQLQuery: String,
@@ -243,10 +233,9 @@ class ArchivalDescriptionsUpdatesProcessor(
     override val deleteSparqlQuery: String,
     override val constructSparqlQuery: String,
     config: Config,
-    graphQLClient: GraphQLQueryProcessor,
-    override val querySparqlEndpoint: String,
-    override val updateSparqlEndpoint: String
-) : UpdatesProcessor(config, graphQLClient)
+    graphQLClient: GraphQLClient,
+    sparqlStore: SparqlStore
+) : UpdatesProcessor(config, graphQLClient, sparqlStore)
 
 class LinksUpdatesProcessor(
     override val graphQLQuery: String,
@@ -254,10 +243,9 @@ class LinksUpdatesProcessor(
     override val deleteSparqlQuery: String,
     override val constructSparqlQuery: String,
     config: Config,
-    graphQLClient: GraphQLQueryProcessor,
-    override val querySparqlEndpoint: String,
-    override val updateSparqlEndpoint: String
-) : UpdatesProcessor(config, graphQLClient)
+    graphQLClient: GraphQLClient,
+    sparqlStore: SparqlStore
+) : UpdatesProcessor(config, graphQLClient, sparqlStore)
 
 class VocabulariesUpdatesProcessor(
     override val graphQLQuery: String,
@@ -265,10 +253,9 @@ class VocabulariesUpdatesProcessor(
     override val deleteSparqlQuery: String,
     override val constructSparqlQuery: String,
     config: Config,
-    graphQLClient: GraphQLQueryProcessor,
-    override val querySparqlEndpoint: String,
-    override val updateSparqlEndpoint: String
-) : UpdatesProcessor(config, graphQLClient) {
+    graphQLClient: GraphQLClient,
+    sparqlStore: SparqlStore
+) : UpdatesProcessor(config, graphQLClient, sparqlStore) {
     override fun replaceEntityId(event: EHRIEvent, fileContent: String): String {
         val eventId = event.id
             .replaceFirst("-", "\\/")
@@ -283,10 +270,9 @@ class HistoricalAgentsUpdatesProcessor(
     override val deleteSparqlQuery: String,
     override val constructSparqlQuery: String,
     config: Config,
-    graphQLClient: GraphQLQueryProcessor,
-    override val querySparqlEndpoint: String,
-    override val updateSparqlEndpoint: String
-) : UpdatesProcessor(config, graphQLClient) {
+    graphQLClient: GraphQLClient,
+    sparqlStore: SparqlStore
+) : UpdatesProcessor(config, graphQLClient, sparqlStore) {
     override fun replaceEntityId(event: EHRIEvent, fileContent: String): String {
         // e.g. ehri_pers-001774 -> ehri-pers/001774, except for families, ehri_fm, which the corporate bodies mapping
         // rules map as ehri-families/<identifier>

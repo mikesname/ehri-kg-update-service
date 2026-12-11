@@ -1,6 +1,7 @@
 package eu.ehri_project.ehri_kg.processors
 
 import eu.ehri_project.ehri_kg.database.DatabaseManager
+import eu.ehri_project.ehri_kg.graphql.GraphQLClient
 import eu.ehri_project.ehri_kg.graphql.GraphQLQueryProcessor
 import eu.ehri_project.ehri_kg.helpers.Config
 import eu.ehri_project.ehri_kg.helpers.SourceHelper
@@ -8,17 +9,24 @@ import eu.ehri_project.ehri_kg.model.EHRIEvent
 import eu.ehri_project.ehri_kg.model.EHRITypes
 import eu.ehri_project.ehri_kg.model.EHRIUpdateReport
 import eu.ehri_project.ehri_kg.model.UnsupportedEntityTypeException
+import eu.ehri_project.ehri_kg.sparql.RemoteSparqlStore
 import eu.ehri_project.ehri_kg.sparql.SparqlDatasetQueryProcessor
+import eu.ehri_project.ehri_kg.sparql.SparqlStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.client.HttpClient
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.core.Single
 import org.apache.jena.query.Dataset
 
-class EHRIUpdatesProcessor(val config: Config, httpClient: HttpClient) {
+class EHRIUpdatesProcessor(val config: Config, graphQLClient: GraphQLClient, sparqlStore: SparqlStore) {
 
-    private val graphQLClient = GraphQLQueryProcessor(config.get("graphQLEndpoint"), httpClient)
+    constructor(config: Config, httpClient: HttpClient) : this(
+        config,
+        GraphQLQueryProcessor(config.get("graphQLEndpoint"), httpClient),
+        RemoteSparqlStore(config.get("querySparqlEndpoint"), config.get("updateSparqlEndpoint"))
+    )
 
+    private val updatesProcessorFactory = UpdatesProcessorFactory(config, graphQLClient, sparqlStore)
     val eventDetailsSparqlQuery = config.get("eventDetailsSparqlQuery")
     val emptyEventReport = EHRIUpdateReport(EHRIEvent("", "", "", "", ""), emptyList(), emptyList())
     val database = DatabaseManager(config)
@@ -42,7 +50,7 @@ class EHRIUpdatesProcessor(val config: Config, httpClient: HttpClient) {
 
     fun processEvent(event: EHRIEvent): EHRIUpdateReport {
         try {
-            with(UpdatesProcessorFactory(config, graphQLClient).createUpdateProcessor(selectEntityTypeCase(event.type, event.id))) {
+            with(updatesProcessorFactory.createUpdateProcessor(selectEntityTypeCase(event.type, event.id))) {
                 if(!previousEventErroredOrNotProcessed && database.checkIfSuccessfullyProcessed(event)) {
                     logger.info { "Skipping the event as it was already successfully processed in a previous run: $event" }
                     return emptyEventReport

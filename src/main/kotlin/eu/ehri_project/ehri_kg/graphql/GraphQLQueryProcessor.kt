@@ -14,11 +14,15 @@ import kotlinx.serialization.json.jsonObject
 
 class GraphQLResponseException(message: String) : Exception(message)
 
-class GraphQLQueryProcessor(val endpoint: String, private val client: HttpClient) {
+fun interface GraphQLClient {
+    suspend fun download(event: EHRIEvent, query: String): String
+}
+
+class GraphQLQueryProcessor(val endpoint: String, private val client: HttpClient) : GraphQLClient {
 
     private val logger = KotlinLogging.logger {}
 
-    suspend fun download(event: EHRIEvent, query: String): String {
+    override suspend fun download(event: EHRIEvent, query: String): String {
         logger.info { "Downloading data from the GraphQL endpoint for the entity with id ${event.id}" }
         val response = client.post(endpoint) {
             contentType(ContentType.Application.Json)

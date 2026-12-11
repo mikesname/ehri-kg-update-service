@@ -1,6 +1,7 @@
 {"query": "{documentaryUnits(ids: \"<id>\") {
     items {
       id
+      ark
       type
       identifier
       otherIdentifiers
@@ -55,6 +56,18 @@
       itemCount
       repository {
         id
+      }
+      creators: connected(accessPointType: [creator], direction: outgoing) {
+        item {
+          id
+          type
+        }
+      }
+      subjects: connected(accessPointType: [subject, person, corporateBody, family, place], direction: outgoing) {
+        item {
+          id
+          type
+        }
       }
     }
   } }" }

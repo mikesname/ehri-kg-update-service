@@ -4,6 +4,7 @@ import eu.ehri_project.ehri_kg.helpers.SourceHelper
 import eu.ehri_project.ehri_kg.model.EHRIEvent
 import eu.ehri_project.ehri_kg.model.EHRITypes
 import eu.ehri_project.ehri_kg.processors.UpdatesProcessorFactory
+import eu.ehri_project.ehri_kg.sparql.RemoteSparqlStore
 import org.apache.jena.atlas.lib.DateTimeUtils
 import org.apache.jena.query.Dataset
 import org.apache.jena.riot.RDFDataMgr
@@ -14,7 +15,7 @@ import kotlin.test.Test
 class CorporateBodiesTest : EntityTest() {
 
     override val updatesProcessor =
-        UpdatesProcessorFactory(config, graphQLClient, queryEndpoint, updateEndpoint)
+        UpdatesProcessorFactory(config, graphQLClient, RemoteSparqlStore(queryEndpoint, updateEndpoint))
             .createUpdateProcessor(EHRITypes.CORPORATE_BODY)
     override val getTriplesSparqlPath = "src/test/resources/historicalAgents/getAllHistoricalAgentsTriples.rq"
     override val getAllIdsSparqlPath = "src/test/resources/historicalAgents/getAllHistoricalAgentsIds.rq"

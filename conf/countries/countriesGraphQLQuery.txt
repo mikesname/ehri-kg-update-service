@@ -1,6 +1,7 @@
 {"query": "{countries(ids: \"<id>\") {
     items {
       id
+      ark
       type
       identifier
       name

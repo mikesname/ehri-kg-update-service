@@ -4,6 +4,7 @@ import eu.ehri_project.ehri_kg.helpers.SourceHelper
 import eu.ehri_project.ehri_kg.model.EHRIEvent
 import eu.ehri_project.ehri_kg.model.EHRITypes
 import eu.ehri_project.ehri_kg.processors.UpdatesProcessorFactory
+import eu.ehri_project.ehri_kg.sparql.RemoteSparqlStore
 import org.apache.jena.atlas.lib.DateTimeUtils
 import org.apache.jena.query.Dataset
 import org.apache.jena.query.DatasetFactory
@@ -17,7 +18,7 @@ import kotlin.test.Test
 class ArchivalDescriptionsTest : EntityTest() {
 
     override val updatesProcessor =
-        UpdatesProcessorFactory(config, graphQLClient, queryEndpoint, updateEndpoint)
+        UpdatesProcessorFactory(config, graphQLClient, RemoteSparqlStore(queryEndpoint, updateEndpoint))
             .createUpdateProcessor(EHRITypes.ARCHIVAL_DESCRIPTION)
     override val getTriplesSparqlPath = "src/test/resources/archivalDescriptions/getAllArchivalDescriptionsTriples.rq"
     override val getAllIdsSparqlPath = "src/test/resources/archivalDescriptions/getAllArchivalDescriptionsIds.rq"
