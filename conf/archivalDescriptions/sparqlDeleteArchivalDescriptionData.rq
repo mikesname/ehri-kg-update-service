@@ -26,7 +26,16 @@ DELETE {
     }
     UNION
     {
-        # Other triples that need to be cleaned up on a per-case basis
+        # The unit's dates, which are only bound to it
+        ?s ?p ?o ;
+            a rico:Date ;
+            rico:isCreationDateOf ?unit .
+        FILTER(?unit = ehri_units:<$entityId> && STRSTARTS(STR(?s), CONCAT(STR(?unit), "/dates/")))
+    }
+    UNION
+    {
+        # Other triples that need to be cleaned up on a per-case basis, including links from the date nodes shared by
+        # all entities, which the mappings made before, in case the KG still has them
         ?s ?p ?o .
         VALUES ?p { rico:isOrWasHolderOf rico:isOrWasTitleOf rico:isBeginningDateOf rico:isEndDateOf rico:includesOrIncluded ehri:isOrWasScriptOf rico:isOrWasIdentifierOf }
         FILTER(?o = ehri_units:<$entityId>)
